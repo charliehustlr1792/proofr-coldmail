@@ -132,22 +132,26 @@ model Draft {
 }
 
 model Outreach {
-  id          String         @id @default(cuid())
-  userId      String
-  founderId   String
-  draftId     String?
-  status      OutreachStatus @default(DRAFTED)
-  sentAt      DateTime?
-  followUpAt  DateTime?
-  notes       String?        @db.Text
-  createdAt   DateTime       @default(now())
-  updatedAt   DateTime       @updatedAt
-  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
-  founder     Founder        @relation(fields: [founderId], references: [id], onDelete: Cascade)
-  draft       Draft?         @relation(fields: [draftId], references: [id], onDelete: SetNull)
+  id                 String         @id @default(cuid())
+  userId             String
+  founderId          String
+  draftId            String?
+  status             OutreachStatus @default(DRAFTED)
+  sentAt             DateTime?
+  followUpAt         DateTime?
+  followUpDraft      String?        @db.Text
+  followUpSources    Json?
+  followUpDraftedAt  DateTime?
+  notes              String?        @db.Text
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+  user               User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  founder            Founder        @relation(fields: [founderId], references: [id], onDelete: Cascade)
+  draft              Draft?         @relation(fields: [draftId], references: [id], onDelete: SetNull)
 
   @@index([userId, status])
   @@index([userId, followUpAt])
+  @@index([userId, founderId])
 }
 
 model DataImportReport {

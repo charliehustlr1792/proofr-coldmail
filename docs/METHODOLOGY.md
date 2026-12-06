@@ -35,3 +35,11 @@ Coldmap prioritizes relevant, respectful introductions over outreach volume. A p
 - The email linter reports word count, common spam terms, generic phrases, presence of a clear ask, and the share of personalized lines with valid source mappings. Its heuristics are advisory.
 - Test-send has no recipient field. The server verifies the draft belongs to the authenticated user and sends only to that user's email, ignoring client-supplied recipient values.
 - Drafts retain selected subject, three subject variants, sentence claims, source IDs, confirmation state, and tone. This adds nullable source-map columns for compatibility with any drafts created before this step.
+
+## Outreach tracking and contact confidence
+
+- Generating a draft creates or updates an open outreach record; a new record can be started after an earlier one is closed. Status changes and notes are explicit user actions; marking a conversation `SENT` is a manual record of an action outside Coldmap, not an email send.
+- Marking a conversation sent suggests a follow-up date five days later. The user can change it, mark a reply, close the conversation, and generate/edit a follow-up draft.
+- Follow-up drafts are stored on the outreach record and remain drafts; no founder recipient is used by a send endpoint.
+- Email pattern suggestions use only the founder name and the company website domain from the source CSV. Existing source emails are shown with a mailbox-unverified label. MX checks indicate only domain mail routing, not that any guessed mailbox exists.
+- Pattern guesses are low-confidence and are not written back to founder records. SMTP probing and automatic delivery are not performed.

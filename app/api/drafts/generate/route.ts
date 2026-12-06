@@ -65,6 +65,26 @@ export async function POST(request: Request) {
           ...draftData
         }
       });
+  const outreach = await prisma.outreach.findFirst({
+      where: { userId: context.user.id, founderId: context.founder.id },
+      orderBy: { updatedAt: "desc" },
+      select: { id: true, status: true }
+  });
+  if (outreach?.status === "DRAFTED") {
+      await prisma.outreach.update({
+        where: { id: outreach.id },
+        data: { draftId: draft.id }
+      });
+  } else if (!outreach || outreach.status === "CLOSED") {
+      await prisma.outreach.create({
+        data: {
+        userId: context.user.id,
+        founderId: context.founder.id,
+        draftId: draft.id,
+        status: "DRAFTED"
+        }
+      });
+  }
 
   return NextResponse.json({
     draft: {

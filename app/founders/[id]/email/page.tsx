@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Route } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -39,6 +40,9 @@ export default async function FounderEmailPage({
         </Link>
         <Link className="font-mono text-xs font-bold underline underline-offset-4" href={`/founders/${context.founder.id}`}>
           FOUNDER PROFILE
+        </Link>
+        <Link className="font-mono text-xs font-bold underline underline-offset-4" href={"/tracker" as Route}>
+          TRACKER
         </Link>
       </header>
 

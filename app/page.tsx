@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Route } from "next";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -22,6 +23,12 @@ export default function HomePage() {
             className="hidden font-mono text-sm font-bold underline decoration-2 underline-offset-4 sm:inline"
           >
             MATCHES
+          </Link>
+          <Link
+            href={"/tracker" as Route}
+            className="hidden font-mono text-sm font-bold underline decoration-2 underline-offset-4 lg:inline"
+          >
+            TRACKER
           </Link>
           <Link
             href="/founders"

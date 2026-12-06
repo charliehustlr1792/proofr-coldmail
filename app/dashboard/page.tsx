@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Route } from "next";
 import { redirect } from "next/navigation";
 import { getCurrentSession } from "@/lib/auth/session";
 import { Badge } from "@/components/ui/badge";
@@ -19,6 +20,9 @@ export default async function DashboardPage() {
           coldmap<span className="text-[#4D96FF]">.</span>
         </Link>
         <nav className="flex items-center gap-3">
+          <Button href={"/tracker" as Route} variant="pink" size="small">
+            Outreach tracker
+          </Button>
           <Button href="/matches" variant="mint" size="small">
             See my matches
           </Button>
