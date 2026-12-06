@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Route } from "next";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { Badge } from "@/components/ui/badge";
@@ -115,6 +116,9 @@ export default async function FounderProfilePage({
         </Card>
         <Button className="mt-7" href="/matches" variant="yellow">
           ← Back to ranked matches
+        </Button>
+        <Button className="ml-3 mt-7" href={`/founders/${founder.id}/email` as Route} variant="blue">
+          Write a personal email →
         </Button>
       </section>
     </main>

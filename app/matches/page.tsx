@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Route } from "next";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { Badge } from "@/components/ui/badge";
@@ -258,6 +259,12 @@ export default async function MatchesPage({ searchParams }: { searchParams: Sear
                   href={`/founders/${founder.id}`}
                 >
                   Founder profile →
+                </Link>
+                <Link
+                  className="inline-flex min-h-10 items-center border-[3px] border-black bg-[#FFD93D] px-4 font-mono text-xs font-bold uppercase shadow-[3px_3px_0_#171717]"
+                  href={`/founders/${founder.id}/email` as Route}
+                >
+                  Write email →
                 </Link>
               </div>
             </Card>

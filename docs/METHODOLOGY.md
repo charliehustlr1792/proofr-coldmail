@@ -26,3 +26,12 @@ Coldmap prioritizes relevant, respectful introductions over outreach volume. A p
 - Text similarity uses normalized token overlap from user Fact rows and source-provided founder/startup fields. Reasons use only shared terms or explicit preference matches; unavailable evidence is not fabricated.
 - Sector, stage, and city preferences are session-local query parameters that influence rank when the corresponding startup metadata exists. They are not persisted to the profile in this step.
 - The source CSV has no reliable sector, city, founder bio, or funding stage. YC batch is displayed as batch and is not treated as funding stage.
+
+## Email generation and Truth Guard
+
+- Email generation tries Groq (`llama-3.3-70b-versatile`), then Hugging Face Inference (`Qwen/Qwen2.5-7B-Instruct`), then a deterministic source-bound template. Each configured provider gets one retry and a 12-second request timeout; generation works without AI keys.
+- The generator receives only profile fields, explicit user facts, and source-provided founder/startup facts. It returns three subject variants and sentence-level citations; unknown source IDs are removed and unmapped personalized lines are marked for review.
+- Personalized claims and selected subject lines require the user to confirm they checked the cited source. Editing a line clears its confirmation. The Truth Guard provides traceability and a review prompt, not automated fact verification.
+- The email linter reports word count, common spam terms, generic phrases, presence of a clear ask, and the share of personalized lines with valid source mappings. Its heuristics are advisory.
+- Test-send has no recipient field. The server verifies the draft belongs to the authenticated user and sends only to that user's email, ignoring client-supplied recipient values.
+- Drafts retain selected subject, three subject variants, sentence claims, source IDs, confirmation state, and tone. This adds nullable source-map columns for compatibility with any drafts created before this step.

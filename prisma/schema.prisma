@@ -113,17 +113,20 @@ model Match {
 }
 
 model Draft {
-  id        String   @id @default(cuid())
-  userId    String
-  founderId String
-  subject   String
-  body      String   @db.Text
-  tone      String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  founder   Founder  @relation(fields: [founderId], references: [id], onDelete: Cascade)
-  outreach  Outreach[]
+  id                  String    @id @default(cuid())
+  userId              String
+  founderId           String
+  subject             String
+  subjectVariants     Json?
+  selectedSubjectIndex Int       @default(0)
+  claims              Json?
+  body                String    @db.Text
+  tone                String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  founder             Founder   @relation(fields: [founderId], references: [id], onDelete: Cascade)
+  outreach            Outreach[]
 
   @@index([userId, founderId])
 }
