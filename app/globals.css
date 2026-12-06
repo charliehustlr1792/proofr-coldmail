@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #fffdf5;
+  --ink: #171717;
+  --yellow: #ffd93d;
+  --pink: #ff6b9d;
+  --blue: #4d96ff;
+  --mint: #6bcb77;
+  --line: 3px solid var(--ink);
+  --shadow: 5px 5px 0 var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: radial-gradient(#dedacf 0.7px, transparent 0.7px);
+  background-size: 15px 15px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  color: var(--ink);
+  background: var(--yellow);
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-family: "Arial Black", "Arial Bold", Arial, sans-serif;
+  letter-spacing: -0.06em;
+}
+
+.font-mono {
+  font-family: "Courier New", monospace;
+}
+
+.panel {
+  border: var(--line);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.pressable {
+  transition:
+    transform 100ms ease,
+    box-shadow 100ms ease;
+}
+
+.pressable:active {
+  transform: translate(4px, 4px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
