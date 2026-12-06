@@ -9,6 +9,7 @@
     "lint": "eslint app components lib scripts prisma.config.ts",
     "typecheck": "tsc --noEmit",
     "db:generate": "prisma generate",
+    "postinstall": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:push": "prisma db push",
     "data:validate": "tsx scripts/validate-founders.ts",
