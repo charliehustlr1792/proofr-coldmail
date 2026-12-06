@@ -22,7 +22,6 @@ const startupBySlug = new Map(
       name: founder.company,
       slug: founder.companySlug,
       batch: founder.batch,
-      stage: founder.batch,
       status: founder.companyStatus,
       website: founder.website
     }

@@ -225,6 +225,12 @@ export default async function FoundersPage({ searchParams }: { searchParams: Sea
                 </div>
               </div>
               <div className="mt-auto flex flex-wrap gap-4 border-t-2 border-dashed border-black pt-4">
+                <Link
+                  className="font-mono text-xs font-bold underline underline-offset-4"
+                  href={`/founders/${founder.id}`}
+                >
+                  PROFILE →
+                </Link>
                 {founder.startup.website && (
                   <a
                     className="font-mono text-xs font-bold underline underline-offset-4"

@@ -19,6 +19,9 @@ export default async function DashboardPage() {
           coldmap<span className="text-[#4D96FF]">.</span>
         </Link>
         <nav className="flex items-center gap-3">
+          <Button href="/matches" variant="mint" size="small">
+            See my matches
+          </Button>
           <Button href="/founders" variant="blue" size="small">
             Browse founders
           </Button>
