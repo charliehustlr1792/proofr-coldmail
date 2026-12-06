@@ -73,6 +73,48 @@ const importedStartups = await prisma.startup.count({
   where: { slug: { in: startups.map((startup) => startup.slug) } }
 });
 
+const demoUser = await prisma.user.upsert({
+  where: { email: "demo@coldmap.local" },
+  update: {},
+  create: { email: "demo@coldmap.local" }
+});
+
+await prisma.profile.upsert({
+  where: { userId: demoUser.id },
+  update: {},
+  create: {
+    userId: demoUser.id,
+    name: "Coldmap Demo",
+    headline: "Early-stage operator exploring Indian startups",
+    city: "Bengaluru"
+  }
+});
+
+const demoFacts = [
+  { category: "SKILL" as const, content: "Product strategy and user research" },
+  { category: "SKILL" as const, content: "Early-stage operations" },
+  { category: "INTEREST" as const, content: "Climate technology and developer tools" },
+  { category: "PROJECT" as const, content: "Built a prototype for local community discovery" }
+];
+
+for (const fact of demoFacts) {
+  const existingFact = await prisma.fact.findFirst({
+    where: {
+      userId: demoUser.id,
+      category: fact.category,
+      content: fact.content,
+      source: "Coldmap demo seed"
+    },
+    select: { id: true }
+  });
+
+  if (!existingFact) {
+    await prisma.fact.create({
+      data: { ...fact, userId: demoUser.id, source: "Coldmap demo seed" }
+    });
+  }
+}
+
 await prisma.dataImportReport.upsert({
   where: { source: sourcePath },
   update: {
@@ -101,7 +143,13 @@ await prisma.dataImportReport.upsert({
 });
 
 process.stdout.write(
-  `${JSON.stringify({ source: sourcePath, ...report, importedFounders, importedStartups }, null, 2)}\n`
+  `${JSON.stringify({
+    source: sourcePath,
+    ...report,
+    importedFounders,
+    importedStartups,
+    demoUserEmail: demoUser.email
+  }, null, 2)}\n`
 );
 
 await prisma.$disconnect();

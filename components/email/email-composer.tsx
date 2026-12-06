@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -126,7 +126,7 @@ export function EmailComposer({ founderId, sources, testSendEnabled, userEmail }
     }
   }
 
-  async function saveDraft() {
+  const saveDraft = useCallback(async function saveDraft() {
     if (!draft) return false;
     setBusy("save");
     setError("");
@@ -157,7 +157,49 @@ export function EmailComposer({ founderId, sources, testSendEnabled, userEmail }
     } finally {
       setBusy(null);
     }
-  }
+  }, [draft]);
+
+  useEffect(() => {
+    if (!draft || busy !== null) return;
+
+    function handleReviewShortcut(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLocaleLowerCase("en-US") === "s") {
+        event.preventDefault();
+        void saveDraft();
+        return;
+      }
+
+      if (event.altKey && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+        event.preventDefault();
+        setDraft((current) => {
+          if (!current) return current;
+          const direction = event.key === "ArrowRight" ? 1 : -1;
+          return {
+            ...current,
+            selectedSubjectIndex:
+              (current.selectedSubjectIndex + direction + current.subjectVariants.length) %
+              current.subjectVariants.length
+          };
+        });
+      }
+
+      if (event.altKey && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+        event.preventDefault();
+        const fields = Array.from(
+          document.querySelectorAll<HTMLTextAreaElement>("[data-review-claim]")
+        );
+        const currentIndex = fields.findIndex((field) => field === document.activeElement);
+        const direction = event.key === "ArrowDown" ? 1 : -1;
+        const nextIndex = currentIndex < 0
+          ? 0
+          : Math.max(0, Math.min(fields.length - 1, currentIndex + direction));
+        fields[nextIndex]?.focus();
+      }
+    }
+
+    window.addEventListener("keydown", handleReviewShortcut);
+    return () => window.removeEventListener("keydown", handleReviewShortcut);
+  }, [busy, draft, saveDraft]);
 
   async function sendTest() {
     if (!draft || unconfirmedClaims > 0 || subjectNeedsConfirmation) {
@@ -394,6 +436,7 @@ export function EmailComposer({ founderId, sources, testSendEnabled, userEmail }
                     </div>
                     <textarea
                       aria-label={`Email sentence ${index + 1}`}
+                      data-review-claim
                       className="min-h-24 w-full border-[3px] border-black bg-white p-3 text-sm leading-relaxed"
                       maxLength={1000}
                       onChange={(event) => updateClaim(index, { text: event.currentTarget.value })}
@@ -516,6 +559,10 @@ export function EmailComposer({ founderId, sources, testSendEnabled, userEmail }
                 {busy === "save" ? "Saving..." : "Save edits"}
               </Button>
             </div>
+            <p className="mt-4 font-mono text-[10px] font-bold uppercase">
+              Keyboard review: Ctrl / ⌘ S saves · Alt + ← / → changes subject · Alt + ↑ / ↓ moves
+              between lines
+            </p>
           </Card>
 
           {lint && (

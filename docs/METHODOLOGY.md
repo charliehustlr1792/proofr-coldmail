@@ -43,3 +43,24 @@ Coldmap prioritizes relevant, respectful introductions over outreach volume. A p
 - Follow-up drafts are stored on the outreach record and remain drafts; no founder recipient is used by a send endpoint.
 - Email pattern suggestions use only the founder name and the company website domain from the source CSV. Existing source emails are shown with a mailbox-unverified label. MX checks indicate only domain mail routing, not that any guessed mailbox exists.
 - Pattern guesses are low-confidence and are not written back to founder records. SMTP probing and automatic delivery are not performed.
+
+## Privacy and safety operations
+
+- The global command palette navigates among app pages; keyboard shortcuts in the email editor change subjects, move between claim lines, and save. These actions do not send email.
+- Loading, retryable error, and not-found states are provided without masking server errors as successful results. Reduced-motion preferences are respected.
+- The seed creates a synthetic `demo@coldmap.local` profile and facts idempotently. It does not create credentials or bypass passwordless sign-in; local development exposes a short-lived sign-in URL, while production requires configured email delivery.
+- User profile, facts, drafts, and outreach are scoped to the signed-in user in server-side queries. Database changes are deliberately applied manually by the operator.
+
+## Cost per 1,000 founders
+
+- Founder ranking is deterministic and does not call an LLM. At zero API keys, generating 1,000 drafts uses the template fallback and has no model-token charge.
+- For a rough model-cost illustration only, assume one 1,000-input-token / 250-output-token email-generation request per founder. Using indicative Groq Llama 3.3 70B rates of $0.59 per million input tokens and $0.79 per million output tokens gives about $0.79 per 1,000 generated drafts: `(1,000 × 1,000 × $0.59 + 1,000 × 250 × $0.79) / 1,000,000`. Actual prompts, retries, provider price changes, rate limits, fallback usage, taxes, and hosting are excluded; check the [Groq pricing page](https://groq.com/pricing/) before budgeting.
+- Hugging Face fallback pricing depends on the selected inference provider and model; it is not included in that primary-provider estimate. See [Hugging Face Inference Providers pricing](https://huggingface.co/docs/inference-providers/pricing).
+- Neon, Vercel, DNS, storage, and monitoring costs depend on current usage and plan limits, so they are excluded rather than presented as a fixed per-founder cost. Test-send email is optional and restricted to the signed-in user's own address; this estimate does not budget sending cold email to founders.
+
+## Scale plan
+
+- Keep the source CSV as the auditable input and continue validating it before import. At larger sizes, process in bounded batches and report rejected rows without silently enriching them.
+- Add database indexes and query pagination before increasing the seed cap; currently the seed is intentionally limited to 1,250 founders and the matches view loads the available founder set for deterministic ranking.
+- Measure provider latency, fallback rates, token usage, and failures before raising generation volume. Preserve the deterministic no-key mode and rate-limit paid calls.
+- Introduce background jobs only when import or generation latency warrants them. Keep human review, self-only test-send enforcement, and source traceability as non-negotiable constraints.
