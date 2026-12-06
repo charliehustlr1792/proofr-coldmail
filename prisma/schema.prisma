@@ -4,8 +4,6 @@ generator client {
 
 datasource db {
   provider  = "postgresql"
-  url       = env("DATABASE_URL")
-  directUrl = env("DIRECT_URL")
 }
 
 enum FactCategory {
@@ -68,6 +66,8 @@ model Startup {
   slug        String     @unique
   sector      String?
   stage       String?
+  batch       String?
+  status      String?
   city        String?
   description String?    @db.Text
   website     String?
@@ -78,11 +78,13 @@ model Startup {
 
 model Founder {
   id         String     @id @default(cuid())
+  sourceId   String?    @unique
   startupId  String
   name       String
   email      String?
   role       String?
   linkedinUrl String?
+  twitterUrl String?
   bio        String?    @db.Text
   createdAt  DateTime   @default(now())
   updatedAt  DateTime   @updatedAt
@@ -143,4 +145,19 @@ model Outreach {
 
   @@index([userId, status])
   @@index([userId, followUpAt])
+}
+
+model DataImportReport {
+  id                  String   @id @default(cuid())
+  source              String   @unique
+  scannedRows         Int
+  importedFounders    Int
+  importedStartups    Int
+  duplicateFounderRows Int
+  duplicateEmailRows  Int
+  invalidRows         Int
+  invalidEmails       Int
+  invalidUrls         Int
+  missingFields       Json
+  importedAt          DateTime @default(now())
 }

@@ -18,6 +18,12 @@ export default function HomePage() {
         </Link>
         <div className="flex items-center gap-3">
           <Link
+            href="/founders"
+            className="hidden font-mono text-sm font-bold underline decoration-2 underline-offset-4 sm:inline"
+          >
+            FOUNDERS
+          </Link>
+          <Link
             href="/login"
             className="hidden font-mono text-sm font-bold underline decoration-2 underline-offset-4 sm:inline"
           >

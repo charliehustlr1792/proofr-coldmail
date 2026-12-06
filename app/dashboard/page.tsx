@@ -18,11 +18,16 @@ export default async function DashboardPage() {
         <Link href="/" className="font-display text-2xl">
           coldmap<span className="text-[#4D96FF]">.</span>
         </Link>
-        <form action="/api/auth/logout" method="post">
-          <Button type="submit" variant="paper" size="small">
-            Sign out
+        <nav className="flex items-center gap-3">
+          <Button href="/founders" variant="blue" size="small">
+            Browse founders
           </Button>
-        </form>
+          <form action="/api/auth/logout" method="post">
+            <Button type="submit" variant="paper" size="small">
+              Sign out
+            </Button>
+          </form>
+        </nav>
       </header>
       <section className="py-12">
         <Badge variant="mint">YOUR WORKSPACE</Badge>
